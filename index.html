@@ -1,0 +1,550 @@
+ DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta na<!me="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMart Online Store</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+:root{
+    --primary:#2563eb;
+    --accent:#f59e0b;
+    --dark:#111827;
+    --light:#f8fafc;
+    --text:#333;
+    --radius:14px;
+    --shadow:0 12px 24px rgba(0,0,0,.12);
+    --title-size:clamp(2rem,4vw,3rem);
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--light);
+    color:var(--text);
+    line-height:1.6;
+}
+img{
+    width:100%;
+    display:block;
+}
+button{
+    cursor:pointer;
+    font-family:inherit;
+    transition:.3s;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+}
+section{
+    width:min(1200px,90%);
+    margin:auto;
+    padding:40px 0;
+}
+.header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:18px 8%;
+    box-shadow:var(--shadow);
+}
+.logo{
+    font-size:1.4rem;
+    font-weight:700;
+}
+.logo span{
+    color:var(--primary);
+}
+nav{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+nav a:hover{
+    color:var(--primary);
+}
+.cart-btn{
+    position:relative;
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:50px;
+}
+.cart-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+}
+.badge{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    width:22px;
+    height:22px;
+    background:tomato;
+    color:white;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:.75rem;
+}
+.hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#111827,#1e3a8a);
+    color:white;
+    border-radius:var(--radius);
+    padding:90px 60px;
+    margin-top:40px;
+}
+.hero::before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    top:-80px;
+    right:-60px;
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(245,158,11,.18);
+    border-radius:50%;
+    left:-60px;
+    bottom:-60px;
+}
+.hero-content{
+    position:relative;
+    z-index:2;
+    animation:fadeUp 1s ease;
+}
+.hero h1{
+    font-size:var(--title-size);
+    margin-bottom:20px;
+}
+.hero span{
+    color:var(--accent);
+}
+.hero p{
+    max-width:550px;
+    margin-bottom:30px;
+}
+.hero button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:50px;
+}
+.hero button:hover{
+    transform:scale(1.06);
+    background:#1d4ed8;
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+.filter h2{
+    margin-bottom:16px;
+    font-size:1.1rem;
+    font-weight:600;
+}
+.filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.pill{
+    background:#e5e7eb;
+    border:none;
+    padding:8px 20px;
+    border-radius:50px;
+    font-size:.9rem;
+    font-weight:500;
+}
+.pill.active{
+    background:var(--primary);
+    color:white;
+}
+.pill:hover:not(.active){
+    background:#d1d5db;
+}
+.products h2{
+    font-size:1.5rem;
+    margin-bottom:24px;
+}
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:24px;
+}
+.card{
+    background:white;
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+}
+.card.sale{
+    border:2px solid var(--accent);
+    position:relative;
+}
+.card.sale::before{
+    content:"SALE";
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:tomato;
+    color:white;
+    font-size:.7rem;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:6px;
+    z-index:2;
+}
+.card.low-stock{
+    border:2px solid tomato;
+    position:relative;
+}
+.card.low-stock::before{
+    content:"LOW STOCK";
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:tomato;
+    color:white;
+    font-size:.7rem;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:6px;
+    z-index:2;
+}
+.image-box{
+    background:#f3f4f6;
+    border-radius:10px;
+    overflow:hidden;
+    aspect-ratio:4/3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.tag{
+    background:#e0e7ff;
+    color:var(--primary);
+    font-size:.75rem;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:6px;
+    align-self:flex-start;
+}
+.card h3{
+    font-size:1.05rem;
+    font-weight:600;
+}
+.card p{
+    font-size:.85rem;
+    color:#6b7280;
+}
+.price{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.new{
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--primary);
+}
+.old{
+    font-size:.85rem;
+    color:#9ca3af;
+    text-decoration:line-through;
+}
+.rating{
+    font-size:.85rem;
+    color:#f59e0b;
+}
+.card button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:10px 0;
+    border-radius:8px;
+    font-weight:600;
+    width:100%;
+}
+.card button:hover{
+    background:#1d4ed8;
+}
+.btn-added{
+    background:#10b981;
+}
+.btn-added:hover{
+    background:#059669;
+}
+footer{
+    text-align:center;
+    padding:30px 0;
+    font-size:.85rem;
+    color:#9ca3af;
+    border-top:1px solid #e5e7eb;
+    width:min(1200px,90%);
+    margin:40px auto 0;
+}
+    </style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+         <span>PHEBZ CAKE & PASTRIES</span>
+    </div>
+
+    <nav>
+        <a href="#">Login</a>
+
+        <button class="cart-btn">
+             Cart
+            <span class="badge">3</span>
+        </button>
+    </nav>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+         🎂
+ <span>Big Sale at Phebz Cake & Pastries! 🍰
+</span>
+
+        </h1>
+
+        <p>
+Enjoy up to 40% OFF on selected cakes, pastries, and sweet treats! 🍞🧁🍪
+
+
+        ✨ Freshly baked every day! and Perfect for celebrations or everyday cravings!! ✨ Don't forget to Visit
+        📍 Our Phebz Cake & Pastries this weekend For your Birthday, Weeding day, and for your every day celebration!  Grab Now!!✨
+
+            
+        </p>
+
+        <button>Shop Deals</button>
+
+    </div>
+
+</section>
+
+<!-- ================= FILTER ================= -->
+
+<section class="filter">
+
+    <h2>Filter by</h2>
+
+    <div class="filters">
+
+        <button class="pill active">Birthday Cake</button>
+
+        <button class="pill">Wedding Cake</button>
+
+        <button class="pill">Cake Pal.</button>
+
+        <button class="pill">Sweet Buffet</button>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="product-grid">
+
+<!-- CARD 1 -->
+
+<div class="card sale" data-rating="4.9">
+
+<div class="image-box">
+<img src="image/bdaycake.jpg" alt="Laptop">
+</div>
+
+<span class="tag">Birthday cake</span>
+
+<h3>To your Happiest Day"</h3>
+
+<p>Three layer Cake</p>
+
+<div class="price">
+
+<span class="new">₱4,000</span>
+
+<span class="old">₱4,500</span>
+
+</div>
+
+<div class="rating">
+★★★★★ (4.9)
+</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="card">
+
+<div class="image-box">
+<img src="image/wedding cake.jpg">
+</div>
+
+<span class="tag">For your Weeding Day</span>
+
+<h3>Perfect to your Weeding day</h3>
+
+<p>Tree Layer Cake</p>
+
+<div class="price">
+
+<span class="new">₱6,499</span>
+
+</div>
+
+<div class="rating">
+★★★★★ (5.0)
+</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="card">
+
+<div class="image-box">
+<img src="image/cake pal..jpg" alt="Wireless Mouse">
+</div>
+
+<span class="tag">Monthly celebration</span>
+
+<h3>For your Celebration days</h3>
+
+<p>Two Layer</p>
+
+<div class="price">
+
+<span class="new">₱3,440</span>
+
+</div>
+
+<div class="rating">
+★★★★☆ (4.3)
+</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="card low-stock" data-rating="4.8">
+
+<div class="image-box">
+<img src="image/sweet buffet.jpg" alt="Mechanical RGB Keyboard">
+</div>
+
+<span class="tag">Sweet Buffet</span>
+
+<h3> For Big Events </h3>
+
+<p><S> Sweetiest </S></p>
+
+<div class="price">
+
+<span class="new">₱10,199</span>
+
+</div>
+
+<div class="rating">
+★★★★★ (4.
+</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 TechMart Online Store | Advanced CSS Lab
+</p>
+
+
+</footer>
+
+<script>
+let count = 0;
+const badge = document.querySelector('.badge');
+const buttons = document.querySelectorAll('.card button');
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', function() {
+        if (this.classList.contains('btn-added')) {
+            this.classList.remove('btn-added');
+            this.textContent = 'Add to Cart';
+            count--;
+        } else {
+            this.classList.add('btn-added');
+            this.textContent = '✓ Added';
+            count++;
+        }
+        badge.textContent = count;
+    });
+});
+</script>
+
+</body>
+</html>
+fonts.gstatic.com 
